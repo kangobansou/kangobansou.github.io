@@ -66,6 +66,38 @@ h1{overflow-wrap:anywhere}
   .app-header h1{font-size:19px}
 }
 </style>
+<style>
+/* design-prototype-v1: モダンデザイン試作（CSSのみ・機能変更なし） */
+:root{--teal:#0d9488;--teal-dark:#0f766e;--bg:#f7faf9;--ink:#16211e;--muted:#64756f;--line:rgba(15,118,110,.10)}
+body{background:radial-gradient(900px 420px at 50% -120px,rgba(45,212,191,.20),transparent 65%),linear-gradient(180deg,#fbfdfc,#f3f7f5)}
+header{background:rgba(255,255,255,.72);backdrop-filter:blur(16px) saturate(1.5);-webkit-backdrop-filter:blur(16px) saturate(1.5);color:var(--ink);padding:40px 20px 8px}
+header .mark{width:72px;height:72px;margin:0 auto;display:flex;align-items:center;justify-content:center;font-size:36px;background:linear-gradient(145deg,#ccfbf1,#99f6e4);border-radius:24px;box-shadow:0 12px 28px rgba(13,148,136,.22)}
+header h1{font-size:29px;font-weight:700;letter-spacing:.02em;margin:16px 0 6px}
+header p{color:var(--muted);font-size:13.5px}
+main{max-width:680px;padding:22px 16px 40px}
+.flow{background:rgba(255,255,255,.82);border:1px solid var(--line);border-radius:999px;padding:12px 20px;box-shadow:0 8px 24px rgba(15,60,55,.07);margin-bottom:20px}
+.grid{gap:14px}
+a.tool{border:none;border-top:none;border-radius:24px;padding:20px;box-shadow:0 10px 30px rgba(15,60,55,.08);transition:transform .18s ease,box-shadow .18s ease}
+a.tool:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(15,60,55,.13)}
+.tool .icon{width:52px;height:52px;display:flex;align-items:center;justify-content:center;font-size:26px;border-radius:16px;background:color-mix(in srgb,var(--accent) 13%,white)}
+.tool h2{font-size:17px;margin:14px 0 5px}
+.tool p{font-size:12.5px;line-height:1.65}
+.install{border:none;border-radius:24px;padding:22px;box-shadow:0 10px 30px rgba(15,60,55,.08);margin-top:20px}
+.install h2{font-size:16px;margin-bottom:10px}
+#installBtn{border-radius:999px;padding:15px;background:linear-gradient(135deg,#14b8a6,#0f766e);box-shadow:0 10px 22px rgba(13,148,136,.30)}
+#apiKeyInput{background:#f1f5f4!important;border:1.5px solid transparent!important;border-radius:16px!important;padding:14px!important;outline:none}
+#apiKeyInput:focus{background:#fff!important;border-color:#2dd4bf!important;box-shadow:0 0 0 4px rgba(45,212,191,.18)}
+#apiKeySave{border-radius:999px!important;padding:14px!important;background:linear-gradient(135deg,#14b8a6,#0f766e)!important;box-shadow:0 10px 22px rgba(13,148,136,.28)}
+#apiKeyClear{border-radius:999px!important;padding:14px 20px!important;border:1px solid var(--line)!important;background:#f1f5f4!important}
+@media(max-width:420px){.grid{grid-template-columns:1fr 1fr}.tool{padding:16px}.tool h2{font-size:15px}header h1{font-size:25px}.flow{border-radius:20px}}
+</style>
+<style>
+/* design-prototype-v2: API欄位置 */
+.api-prominent{outline:2px solid rgba(20,184,166,.55)!important;outline-offset:2px;box-shadow:0 14px 34px rgba(13,148,136,.20)!important}
+.api-at-bottom{margin-top:28px!important;margin-bottom:36px!important}
+</style>
+<style>@media print{.api-prominent,.api-at-bottom,.api-key-banner{display:none!important}}
+</style>
 </head>
 <body>
 <header>
@@ -212,6 +244,23 @@ h1{overflow-wrap:anywhere}
       navigator.serviceWorker.register('sw.js').catch(function () {});
     });
   }
+</script>
+<script>
+/* design-prototype-v2: APIキー欄の位置（未入力=上部で案内／入力済み=一番下） */
+(function(){
+  var box=document.querySelector('#apiKeyBox'); if(!box) return;
+  var placeholder=document.createComment('api-box-original-position');
+  box.parentNode.insertBefore(placeholder,box);
+  function hasKey(){ try{ return !!(localStorage.getItem('gemini_api_key')||'').trim(); }catch(e){ return false; } }
+  function evaluate(){
+    if(hasKey()){ var m=document.querySelector('main'); if(m) m.appendChild(box); box.classList.remove('api-prominent'); box.classList.add('api-at-bottom'); }
+    else{ var g=document.querySelector('.grid'); if(g&&g.parentNode) g.parentNode.insertBefore(box,g); box.classList.add('api-prominent'); box.classList.remove('api-at-bottom'); }
+  }
+  box.querySelectorAll('input').forEach(function(el){ el.addEventListener('blur',function(){ setTimeout(evaluate,150); }); });
+  box.querySelectorAll('button').forEach(function(el){ el.addEventListener('click',function(){ setTimeout(evaluate,500); }); });
+  window.addEventListener('storage',function(e){ if(e.key==='gemini_api_key') evaluate(); });
+  evaluate();
+})();
 </script>
 </body>
 </html>
