@@ -87,10 +87,10 @@ label { display: flex; flex-direction: column; gap: 4px; font-size: 0.84rem; fon
 <h1>看護国試＆実習 検査値トレーナー</h1>
 <p class="sub">基準値検索・高値/低値の意味・観察ポイント・4択クイズ＆弱点再出題</p>
 </div>
-<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><a href="https://kangobansou.github.io/" style="text-decoration:none"><button class="btn btn-soft">🏠 ホームへ戻る</button></a><button class="btn btn-soft" onclick="document.getElementById('helpModal').style.display='flex'">？ 使い方</button><div class="pill" id="statPill">正答率 0% (0/0)</div></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><a href="https://masayukiosato-ops.github.io/" style="text-decoration:none"><button class="btn btn-soft">🏠 ハブへ戻る</button></a><button class="btn btn-soft" onclick="document.getElementById('helpModal').style.display='flex'">？ 使い方</button><div class="pill" id="statPill">正答率 0% (0/0)</div></div>
 </header>
 
-<p style="background:#fff7ed;border:1px solid #fdba74;border-radius:12px;padding:12px 14px;font-size:.9rem"><strong>学習用です。</strong>基準値は目安で、施設・測定法で異なります。実患者を特定できる情報や実患者の検査値は入力しないでください。カスタムメモと記録はこの端末のブラウザにのみ保存されます。</p>
+<p style="background:#fff7ed;border:1px solid #fdba74;border-radius:12px;padding:12px 14px;font-size:.9rem">⚠️ 患者さんを特定できる情報は入力しないでください</p>
 <div id="helpModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:50;align-items:center;justify-content:center;padding:16px"><div style="background:#fff;border-radius:20px;max-width:520px;padding:22px;box-shadow:0 8px 32px rgba(0,0,0,.2)"><h2 style="margin-top:0">使い方</h2><p>①検索で項目名や症状から基準値・高値/低値の意味・観察ポイントを確認<br>②4択クイズで弱点を優先して復習<br>③施設基準はカスタムメモに追加（実患者情報は入れない）</p><p>数値だけで判断せず、症状・経過・普段の値との差と合わせて考え、最終確認は施設基準・指導者指示を優先してください。</p><button class="btn btn-primary" onclick="document.getElementById('helpModal').style.display='none';localStorage.setItem('data_help_seen','1')">閉じる</button></div></div>
 <div class="tabs">
 <button class="tab active" data-tab="search">基準値・観察検索</button>
@@ -357,6 +357,5 @@ renderStatPill();
 renderList();
 if(!localStorage.getItem('data_help_seen')) document.getElementById('helpModal').style.display='flex';
 </script>
-<script data-goatcounter="https://kangobansou.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

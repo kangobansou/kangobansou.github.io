@@ -20,13 +20,13 @@ textarea{min-height:80px;resize:vertical}.vitals{display:grid;grid-template-colu
 .note{font-size:14px;color:#475569}dialog{border:none;border-radius:20px;max-width:min(92vw,560px);padding:24px;box-shadow:0 20px 60px rgba(15,23,42,.25)}dialog::backdrop{background:rgba(15,23,42,.45)}
 @media(max-width:560px){body{padding:118px 12px 32px}header{align-items:flex-start;flex-direction:column;gap:8px}.actions button{flex:1 1 100%}.grid2{grid-template-columns:1fr}}
 </style></head><body>
-<header><a href="https://kangobansou.github.io/">🩺 看護実習サポート</a><nav class="nav"><a href="https://kangobansou.github.io/">🏠 ホームへ戻る</a><button type="button" class="help-btn" onclick="openHelp()">？ 使い方</button></nav></header>
+<header><a href="https://masayukiosato-ops.github.io/">🩺 看護実習サポート</a><nav class="nav"><a href="https://masayukiosato-ops.github.io/">🏠 ハブへ戻る</a><button type="button" class="help-btn" onclick="openHelp()">？ 使い方</button></nav></header>
 <h1>SBAR整理＆確認漏れチェッカー</h1>
 <p class="sub">報告の順番を練習する学習用ツールです。実習施設・学校のルールを必ず優先してください。</p>
 <p><span class="badge" id="badge">確認 0/8 ・ SBAR入力 0/4</span></p>
 
 <div class="alert alert-ng">⚠️ 急変時は入力を止めて人を呼ぶ。学生単独で判断・対応しない。まず指導者・担当看護師へ即報告し、指示を仰いでください。</div>
-<div class="alert alert-warn">🔒 学習・架空事例専用です。実患者を特定できる情報（氏名・病室番号・生年月日など、組み合わせで特定できる情報）は入力しないでください。入力内容はこの画面の中だけにあり、保存・送信されません。コピーした報告文を外部へ貼り付ける際も、個人が特定できる情報を含めないでください。</div>
+<div class="alert alert-warn">⚠️ 患者さんを特定できる情報は入力しないでください</div>
 
 <dialog id="help"><h2>？ SBAR整理の使い方</h2>
 <ol><li>まず「人を呼ぶ・指導者へ報告」が先です。この画面は学習・ロールプレイ用です。</li>
@@ -160,5 +160,4 @@ ids.forEach(id=>el[id].addEventListener("input",update));
 function openHelp(){document.getElementById("help").showModal()}
 if(!localStorage.getItem("sbar_help_seen")){openHelp();localStorage.setItem("sbar_help_seen","1")}
 update();
-</script><script data-goatcounter="https://kangobansou.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-</body></html>
+</script></body></html>
