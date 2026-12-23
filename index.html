@@ -254,6 +254,7 @@ a.tool:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(15,60,55,.13
       fetch('https://generativelanguage.googleapis.com/v1beta/models?key=' + encodeURIComponent(k))
         .then(function (r) {
           if (r.ok) { localStorage.setItem(KEY, k); input.value = ''; refresh(); result.textContent = '✅ 接続できました。14項目・ナース手帖・関連図・まとめでAI機能が使えます。'; }
+          else if (r.status === 429) { localStorage.setItem(KEY, k); input.value = ''; refresh(); result.textContent = '⚠️ キーは保存しました。ただし今はAIの利用制限（回数・上限）に達しています。しばらく待ってから使ってください。'; }
           else {
             var msg = (r.status === 400) ? '送信内容またはAPIキーに問題があり、受け付けられませんでした。キーが正しいか確認してください。'
               : (r.status === 401 || r.status === 403) ? 'APIキーが無効か、このキーでは利用できない状態です。Google AI Studioでキーの状態を確認してください。'
