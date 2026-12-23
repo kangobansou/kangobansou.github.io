@@ -107,7 +107,7 @@ a.tool:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(15,60,55,.13
   <p>記録と振り返りの「考える順番」を、ひとつの入口から</p>
 </header>
 <main>
-  <div class="flow"><b>14項目</b>でアセスメント → <b>ナース手帖</b>で記録 → <b>関連図</b>で全体像 → <b>まとめ</b>で振り返り<br>データの保存先はこの端末の中です。AI機能を使うと、入力した文章はGoogle（Gemini）へ送信されます</div>
+  <div class="flow"><b>14項目</b>でアセスメント → <b>ナース手帖</b>で記録 → <b>関連図</b>で全体像 → <b>まとめ</b>で振り返り<br>データはこの端末の中だけに保存されます</div>
   <h2 class="section">📝 記録</h2>
   <div class="grid">
     <a class="tool" style="--accent:#0f766e" href="14koumoku/">
@@ -134,27 +134,23 @@ a.tool:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(15,60,55,.13
       <p>報告をS・B・A・Rで整理。確認漏れチェック付き。学習・架空事例専用。</p>
     </a>
   </div>
-  <h2 class="section">🏋️ トレーナー</h2>
+  <h2 class="section">🧮 計算・検査</h2>
   <div class="grid">
-    <a class="tool" style="--accent:#ea580c" href="BLS/bls-index.html">
-      <div class="icon">🫀</div><h2>BLS</h2>
-      <p>一次救命処置の手順をステップで練習。胸骨圧迫のテンポ測定付き。</p>
-    </a>
-    <a class="tool" style="--accent:#dc2626" href="Shinzo/Shinzo.html">
-      <div class="icon">❤️</div><h2>心電図シミュレーター</h2>
-      <p>Shinzo。波形の判読と心電図検定対策。APIキー不要でそのまま使えます。</p>
+    <a class="tool" style="--accent:#0369a1" href="keisan/">
+      <div class="icon">🧮</div><h2>計算トレーナー</h2>
+      <p>点滴滴下・酸素ボンベ・希釈・体重換算・インスリン単位。途中式とランダム出題。</p>
     </a>
     <a class="tool" style="--accent:#7c3aed" href="data/">
       <div class="icon">🔬</div><h2>検査値トレーナー</h2>
       <p>基準値と異常の意味を学ぶ。クイズで確認できます。</p>
     </a>
-    <a class="tool" style="--accent:#0369a1" href="keisan/">
-      <div class="icon">🧮</div><h2>計算トレーナー</h2>
-      <p>点滴滴下・酸素ボンベ・希釈・体重換算・インスリン単位。途中式とランダム出題。</p>
-    </a>
   </div>
   <h2 class="section">🎓 国試・勉強</h2>
   <div class="grid">
+    <a class="tool" style="--accent:#dc2626" href="Shinzo/Shinzo.html">
+      <div class="icon">❤️</div><h2>心電図シミュレーター</h2>
+      <p>Shinzo。波形の判読と心電図検定対策。APIキー不要でそのまま使えます。</p>
+    </a>
     <a class="tool" style="--accent:#d97706" href="library/">
       <div class="icon">📚</div><h2>記事ライブラリ</h2>
       <p>note記事を記録・解剖生理・病態・勉強法など分類で探せます。</p>
@@ -192,17 +188,15 @@ a.tool:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(15,60,55,.13
     </div>
     <p class="note">⚠️ 先にホーム画面に追加してから使い始めてください。ブラウザで入力したデータと、ホーム画面アプリのデータは別々に保存される場合があります（特にiPhone）。</p>
   </section>
+  <section class="install">
+    <h2>📋 ご利用の前に</h2>
+    <p>このサイトは看護学生の学習・思考整理を支援するためのものです。臨床実務での診断・治療・看護ケアの決定や、医療上の助言ではありません。AIの出力は「考える順番を示す参考例」です。教科書・教員・指導者で必ず確認してください。</p>
+    <p>氏名・イニシャル・生年月日・病室・日付・希少疾患と年齢の組み合わせなど、患者さんを特定できる情報は入力しないでください。AI機能を使うと、入力した文章はGoogle（Gemini）へ送信されます。無料枠では、入力と出力がGoogleの製品改善に使われ、人が確認する場合があります。</p>
+    <p>AI機能は、看護専門学校・大学などに在籍する18歳以上の方を対象としています。18歳未満の方はAI機能を使用できません（入力・整理機能のみ使えます）。</p>
+  </section>
   <section class="install" id="apiKeyBox">
-    <h2>🔑 Gemini APIキー（14項目・ナース手帖・関連図・まとめ共通）</h2>
-    <p>ここで1回設定すれば、14項目・ナース手帖・関連図・まとめで使えます。キーはこの端末の中に保存されます。AI生成のときは、キーと入力した文章がGoogle（Gemini）へ送られます。患者さんを特定できる情報は入力しないでください。</p>
-    <p>無料枠では、入力と出力がGoogleの製品改善に使われ、人が確認する場合があります。個人情報や機微な情報は入力しないでください。</p>
-    <p>本サイトのAI機能は、看護専門学校・大学などに在籍する18歳以上の方を対象としています。18歳未満の方は使用できません。</p>
-    <p>使用前に学校・実習先の生成AI利用規定を確認してください。許可されていない場合はAI機能を使わず、入力・整理機能のみ使ってください。</p>
-    <details>
-      <summary>詳しい説明（OK例・NG例、キーの取得）</summary>
-      <p>OK例：「70代男性、肺炎で入院中、退院調整中」／NG例：氏名・生年月日・病院名・病棟名・入院日、珍しい疾患＋職種＋家族構成など、組み合わせで特定できる情報。</p>
-      <p class="note">キーの取得：Google AI Studio（aistudio.google.com）→「Get API key」。患者さんの個人が特定できる情報は入力しないでください。</p>
-    </details>
+    <h2>🔑 Gemini APIキー（4ツール共通）</h2>
+    <p>ここで1回設定すれば、4ツール全部で使えます。キーはこの端末の中に保存されます。AI生成のときは、キーと入力した文章がGoogle（Gemini）へ送られます。患者さんを特定できる情報は入力しないでください。<br>OK例：「70代男性、肺炎で入院中、退院調整中」／NG例：氏名・生年月日・病院名・病棟名・入院日、珍しい疾患＋職種＋家族構成など、組み合わせで特定できる情報。<br>使用前に学校・実習先の生成AI利用規定を確認してください。許可されていない場合はAI機能を使わず、入力・整理機能のみ使ってください。</p>
     <p id="apiKeyStatus" style="font-weight:700"></p>
     <input id="apiKeyInput" type="password" placeholder="Google AI Studioのキーを貼り付け" autocomplete="off"
       style="width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:14px;font-family:inherit;margin-bottom:8px">
@@ -211,9 +205,10 @@ a.tool:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(15,60,55,.13
       <button id="apiKeyClear" style="padding:12px 16px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--muted);font-size:14px;font-family:inherit;cursor:pointer">削除</button>
     </div>
     <p id="apiKeyResult" class="note" style="margin-top:8px"></p>
+    <p class="note">キーの取得：Google AI Studio（aistudio.google.com）→「Get API key」。患者さんの個人が特定できる情報は入力しないでください。</p>
   </section>
 </main>
-<footer>看護実習サポート — 学生の記録と勉強の伴走のために<br>アクセス解析にGoatCounterを使用しています<br><a href="terms.html">利用規約</a></footer>
+<footer>看護実習サポート — 学生の記録と勉強の伴走のために</footer>
 <script>
   // インストール案内
   var ua = navigator.userAgent;
@@ -238,7 +233,7 @@ a.tool:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(15,60,55,.13
       deferred.userChoice.then(function () { deferred = null; btn.style.display = 'none'; });
     });
   });
-  // APIキー共通設定（14項目・ナース手帖・関連図・まとめが読む gemini_api_key をここで管理）
+  // APIキー共通設定（4ツールが読む gemini_api_key をここで管理）
   (function () {
     var KEY = 'gemini_api_key';
     var status = document.getElementById('apiKeyStatus');
@@ -254,21 +249,23 @@ a.tool:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(15,60,55,.13
       var k = input.value.trim();
       if (!k) { result.textContent = 'キーを貼り付けてから押してください。'; return; }
       if (!/^(AIza|AQ\.)[0-9A-Za-z_.-]{20,}$/.test(k)) { result.textContent = '⚠️ APIキーの形式が正しくないようです。Google AI Studioで発行したキーを、余分な空白なく貼り付けてください。'; return; }
+      localStorage.setItem(KEY, k);
+      input.value = '';
+      refresh();
       result.textContent = '接続テスト中…';
       fetch('https://generativelanguage.googleapis.com/v1beta/models?key=' + encodeURIComponent(k))
         .then(function (r) {
-          if (r.ok) { localStorage.setItem(KEY, k); input.value = ''; refresh(); result.textContent = '✅ 接続できました。14項目・ナース手帖・関連図・まとめでAI機能が使えます。'; }
-          else if (r.status === 429) { localStorage.setItem(KEY, k); input.value = ''; refresh(); result.textContent = '⚠️ キーは保存しました。ただし今はAIの利用制限（回数・上限）に達しています。しばらく待ってから使ってください。'; }
+          if (r.ok) { result.textContent = '✅ 接続できました。4ツールでAI機能が使えます。'; }
           else {
             var msg = (r.status === 400) ? '送信内容またはAPIキーに問題があり、受け付けられませんでした。キーが正しいか確認してください。'
               : (r.status === 401 || r.status === 403) ? 'APIキーが無効か、このキーでは利用できない状態です。Google AI Studioでキーの状態を確認してください。'
               : (r.status === 404) ? '使用するAIモデルが見つかりませんでした。時間をおいてもう一度お試しください。'
               : (r.status === 429) ? 'AIの利用制限（回数・上限）に達しました。しばらく待ってから、もう一度お試しください。'
               : 'AIサーバーでエラーが発生しました（コード ' + r.status + '）。時間をおいて、もう一度お試しください。';
-            result.textContent = '⚠️ キーは保存していません。接続テストでエラー：' + msg;
+            result.textContent = '⚠️ キーは保存しましたが、接続テストでエラー：' + msg;
           }
         })
-        .catch(function () { result.textContent = '⚠️ キーは保存していません。通信できませんでした。電波の良い場所で開き直してください。'; });
+        .catch(function () { result.textContent = '⚠️ キーは保存しましたが、通信できませんでした。電波の良い場所で開き直してください。'; });
     });
     document.getElementById('apiKeyClear').addEventListener('click', function () {
       localStorage.removeItem(KEY);
@@ -293,8 +290,11 @@ a.tool:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(15,60,55,.13
   function hasKey(){ try{ return !!(localStorage.getItem('gemini_api_key')||'').trim(); }catch(e){ return false; } }
   function evaluate(){
     if(hasKey()){ var m=document.querySelector('main'); if(m) m.appendChild(box); box.classList.remove('api-prominent'); box.classList.add('api-at-bottom'); }
-    else{ var h=document.querySelector('h2.section'); if(h&&h.parentNode) h.parentNode.insertBefore(box,h); box.classList.add('api-prominent'); box.classList.remove('api-at-bottom'); }
+    else{ var g=document.querySelector('.grid'); if(g&&g.parentNode) g.parentNode.insertBefore(box,g); box.classList.add('api-prominent'); box.classList.remove('api-at-bottom'); }
   }
+  box.querySelectorAll('input').forEach(function(el){ el.addEventListener('blur',function(){ setTimeout(evaluate,150); }); });
+  box.querySelectorAll('button').forEach(function(el){ el.addEventListener('click',function(){ setTimeout(evaluate,500); }); });
+  window.addEventListener('storage',function(e){ if(e.key==='gemini_api_key') evaluate(); });
   evaluate();
 })();
 </script>
