@@ -299,5 +299,66 @@ a.tool:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(15,60,55,.13
 })();
 </script>
 <script data-goatcounter="https://kangobansou.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<!-- FAQチャットボット（ルールベース・API不要） -->
+<style>
+#faqBtn{position:fixed;right:16px;bottom:16px;z-index:9998;width:56px;height:56px;border-radius:50%;border:none;background:#0f766e;color:#fff;font-size:24px;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer}
+#faqPanel{position:fixed;right:12px;bottom:84px;z-index:9999;width:min(360px,calc(100vw - 24px));max-height:min(560px,calc(100dvh - 110px));display:none;flex-direction:column;background:#fff;color:#1f2937;border-radius:16px;box-shadow:0 10px 32px rgba(0,0,0,.28);overflow:hidden;font-size:14px;line-height:1.6}
+#faqPanel.open{display:flex}
+#faqHead{background:#0f766e;color:#fff;padding:12px 14px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+#faqHead button{background:none;border:none;color:#fff;font-size:18px;cursor:pointer}
+#faqLog{padding:12px;overflow-y:auto;flex:1;background:#f8fafc}
+.faqMsg{margin:0 0 10px;padding:9px 12px;border-radius:12px;max-width:88%;white-space:pre-wrap;word-break:break-word}
+.faqBot{background:#e6f4f1;margin-right:auto}
+.faqUser{background:#dbeafe;margin-left:auto}
+#faqChips{padding:8px 10px;display:flex;flex-wrap:wrap;gap:6px;border-top:1px solid #e5e7eb;background:#fff;max-height:110px;overflow-y:auto}
+.faqChip{border:1px solid #0f766e;color:#0f766e;background:#fff;border-radius:999px;padding:5px 10px;font-size:12px;cursor:pointer}
+#faqForm{display:flex;gap:6px;padding:10px;border-top:1px solid #e5e7eb;background:#fff}
+#faqInput{flex:1;border:1px solid #d1d5db;border-radius:10px;padding:9px 10px;font-size:14px;min-width:0}
+#faqSend{background:#0f766e;color:#fff;border:none;border-radius:10px;padding:9px 14px;font-weight:700;cursor:pointer}
+@media (prefers-color-scheme:dark){#faqPanel{background:#1f2937;color:#f3f4f6}#faqLog{background:#111827}.faqBot{background:#134e4a}.faqUser{background:#1e3a5f}#faqChips,#faqForm{background:#1f2937;border-color:#374151}.faqChip{background:#1f2937;color:#5eead4;border-color:#5eead4}#faqInput{background:#111827;color:#f3f4f6;border-color:#4b5563}}
+</style>
+<button id="faqBtn" type="button" aria-label="使い方を聞く">💬</button>
+<div id="faqPanel" role="dialog" aria-label="使い方チャット">
+  <div id="faqHead"><span>ばんそうさんに聞く</span><button id="faqClose" type="button" aria-label="閉じる">✕</button></div>
+  <div id="faqLog"></div>
+  <div id="faqChips"></div>
+  <form id="faqForm"><input id="faqInput" type="text" placeholder="質問を入力（例：APIキー）" autocomplete="off"><button id="faqSend" type="submit">送信</button></form>
+</div>
+<script>
+(function(){
+var FAQ=[
+{label:'APIキーの取得・設定',keys:['apiキー','api','キー','取得','設定','gemini','ジェミニ'],a:'APIキーは無料で取得できます。\n1. Google AI Studio（aistudio.google.com）にGoogleアカウントでログイン\n2. 「Get API key」からキーを作成\n3. このページのAPIキー欄に貼り付けて保存\nキーはこの端末の中だけに保存されます。18歳以上の方が対象です。'},
+{label:'18歳未満の場合',keys:['18歳','未成年','年齢','17歳','16歳'],a:'AI機能は、看護専門学校・大学などに在籍する18歳以上の方が対象です。\n18歳未満の方は、AI機能を使わず、入力と整理の機能だけ使ってください。'},
+{label:'患者情報を入れてよいか',keys:['患者','個人情報','入れていい','特定','匿名'],a:'患者さんを特定できる情報は入れないでください。氏名・ID・病室番号はもちろん、病名や経過も大切な個人情報です。\n学校と実習先が許可していない場合、受け持ち患者さんの情報はAIに入れず、架空の事例で使ってください。'},
+{label:'14項目の使い方',keys:['14項目','ヘンダーソン','アセスメント'],a:'14項目は3つの入力方法があります。\n・かんたん入力：患者さんの様子を書くと、AIが14項目に振り分けます\n・項目ごと入力：自分で項目ごとに書きます\n・対話で入力：質問に答えていく方式です\n振り分け後は、自分の目で確かめて直してください。'},
+{label:'関連図の使い方',keys:['関連図','テンプレ','重ねる','保存','図'],a:'関連図は、疾患テンプレートを読み込んで、患者さんの情報を「✨ AIで重ねる」で骨格に重ねる使い方ができます。\n図はPNG・SVGで保存でき、A4横の比率で出ます。スマホでは拡大ボタンで大きく見られます。'},
+{label:'ナース手帖',keys:['ナース手帖','手帖','soap','記録'],a:'ナース手帖も3つの入力方法があります。A（アセスメント）とP（計画）は、AIに書かせず、自分の言葉で書く欄です。そこが一番大事なところです。'},
+{label:'まとめ（振り返り）',keys:['まとめ','振り返り','ギブス','gibbs','リフレクション'],a:'まとめは対話方式がおすすめです。場面→感情→なぜそう思ったか、と進むうちに、自分の傾向に気づけます。答えた内容がそのまま欄に入ります。'},
+{label:'SBAR',keys:['sbar','報告','エスバー'],a:'SBARは、状況・背景・アセスメント・提案の順で報告を整理する練習ツールです。報告の前に、順番を整えるのに使ってください。'},
+{label:'計算',keys:['計算','点滴','滴下','酸素','ボンベ'],a:'計算ツールでは、点滴の滴下数や酸素ボンベの残量などを、順番に沿って計算できます。答えだけでなく、計算の順番を覚えるのが目的です。'},
+{label:'検査値',keys:['検査値','検査','正常値','データ'],a:'検査値ツールでは、主な検査値の正常範囲と、異常のときに考えることを確認できます。数字だけ覚えず、患者さんの状態とつなげて見てください。'},
+{label:'BLS',keys:['bls','心肺蘇生','aed','胸骨圧迫'],a:'BLSトレーナーは、心肺蘇生の手順と、胸骨圧迫のリズム（1分間に100〜120回）を練習するツールです。タイマーとメトロノームが付いています。'},
+{label:'心電図',keys:['心電図','ecg','shinzo','検定'],a:'心電図シミュレーター「Shinzo」で、波形の見方を練習できます。心電図検定対策のモードもあります。トレーナー欄から開いてください。'},
+{label:'データの保存先・削除',keys:['保存先','削除','消す','データ','端末','共用'],a:'データの保存先はこの端末の中です。AI機能を使うと、入力した文章はGoogle（Gemini）へ送信されます。\n削除は各ツールの削除ボタンからできます。共用端末では、実際の実習情報を入力しないでください。'},
+{label:'同意チェック',keys:['同意','チェック','ボタンが押せない','押せない'],a:'AIボタンは、同意チェックを入れるまで押せません。「個人を特定できる情報を含んでいないこと」と「出力を実際の患者への判断に使わないこと」の確認です。画面ごとにチェックが必要です。'},
+{label:'エラーが出たとき',keys:['エラー','できない','失敗','混雑','503','429'],a:'エラーが出たら、まず少し待って、もう一度試してください。AI側が混み合っていることが多いです。\n利用制限（429）のときは、しばらく待つ必要があります。入力は残っているので、そのまま再実行できます。'},
+{label:'料金',keys:['料金','無料','お金','課金','値段'],a:'看サポは無料です。APIキーも無料枠で使えます。\n無料枠では、入力と出力がGoogleの製品改善に使われ、人が確認する場合があります。個人情報は入れないでください。'},
+{label:'学校の規定との関係',keys:['学校','規定','禁止','実習先','ルール'],a:'学校・実習先の規定が最優先です。AIの使用が禁止されている場合は、その規定に従ってください。\n看サポは学習・思考整理の支援で、提出物をそのまま作るものではありません。'}
+];
+var btn=document.getElementById('faqBtn'),panel=document.getElementById('faqPanel'),log=document.getElementById('faqLog'),chips=document.getElementById('faqChips'),form=document.getElementById('faqForm'),input=document.getElementById('faqInput');
+var greeted=false;
+function add(text,cls){var d=document.createElement('div');d.className='faqMsg '+cls;d.textContent=text;log.appendChild(d);log.scrollTop=log.scrollHeight;}
+function answer(q){
+  var s=q.toLowerCase(),best=null,bestScore=0;
+  FAQ.forEach(function(f){var score=0;f.keys.forEach(function(k){if(s.indexOf(k.toLowerCase())>=0)score+=k.length;});if(score>bestScore){bestScore=score;best=f;}});
+  if(best&&bestScore>0)add(best.a,'faqBot');
+  else add('その質問はまだ答えられません。Instagram/ThreadsのDMか mango.bansou@gmail.com へ聞いてくださいね。','faqBot');
+}
+FAQ.forEach(function(f){var c=document.createElement('button');c.type='button';c.className='faqChip';c.textContent=f.label;c.addEventListener('click',function(){add(f.label,'faqUser');add(f.a,'faqBot');});chips.appendChild(c);});
+btn.addEventListener('click',function(){panel.classList.toggle('open');if(panel.classList.contains('open')&&!greeted){greeted=true;add('こんにちは、ばんそうさんです。看サポの使い方で分からないことがあれば聞いてください。下のボタンから選んでも、質問を入力しても大丈夫です。','faqBot');}});
+document.getElementById('faqClose').addEventListener('click',function(){panel.classList.remove('open');});
+form.addEventListener('submit',function(e){e.preventDefault();var q=input.value.trim();if(!q)return;add(q,'faqUser');input.value='';answer(q);});
+})();
+</script>
 </body>
 </html>
