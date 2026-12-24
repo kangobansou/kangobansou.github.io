@@ -17,13 +17,13 @@ textarea{min-height:80px;resize:vertical}.vitals{display:grid;grid-template-colu
 .chk{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:16px;background:#f8fafc;border:1px solid #eef2f7;margin-bottom:10px;font-size:15px;cursor:pointer}
 .chk input{width:24px;height:24px;flex:0 0 24px;margin-top:2px}
 .script{white-space:pre-wrap;background:#f8fafc;border:1px solid #e2e8f0;padding:16px;border-radius:16px;line-height:1.8}
-.note{font-size:14px;color:#475569}dialog{border:none;border-radius:20px;max-width:min(92vw,560px);padding:24px;box-shadow:0 20px 60px rgba(15,23,42,.25)}dialog::backdrop{background:rgba(15,23,42,.45)}
+.note{font-size:14px;color:#475569}.subhead{font-size:15px;margin:4px 0 10px;color:#0f766e}.check-done{display:none;background:#dcfce7;color:#166534;border-radius:16px;padding:14px 16px;font-weight:700;margin:4px 0 10px}dialog{border:none;border-radius:20px;max-width:min(92vw,560px);padding:24px;box-shadow:0 20px 60px rgba(15,23,42,.25)}dialog::backdrop{background:rgba(15,23,42,.45)}
 @media(max-width:560px){body{padding:118px 12px 32px}header{align-items:flex-start;flex-direction:column;gap:8px}.actions button{flex:1 1 100%}.grid2{grid-template-columns:1fr}}
 </style></head><body>
 <header><a href="https://kangobansou.github.io/">🩺 看護サポート</a><nav class="nav"><a href="https://kangobansou.github.io/">🏠 ホーム</a><button type="button" class="help-btn" onclick="openHelp()">？ 使い方</button></nav></header>
 <h1>SBAR整理＆確認漏れチェッカー</h1>
 <p class="sub">報告の順番を練習する学習用ツールです。実習施設・学校のルールを必ず優先してください。</p>
-<p><span class="badge" id="badge">確認 0/8 ・ SBAR入力 0/4</span></p>
+<p><span class="badge" id="badge">確認漏れチェック 0/8 ・ SBAR入力 0/4</span></p>
 
 <div class="alert alert-ng">⚠️ 急変時は入力を止めて人を呼ぶ。学生単独で判断・対応しない。まず指導者・担当看護師へ即報告し、指示を仰いでください。</div>
 <div class="alert alert-warn">⚠️ 患者さんを特定できる情報は入力しないでください</div>
@@ -37,11 +37,14 @@ textarea{min-height:80px;resize:vertical}.vitals{display:grid;grid-template-colu
 <button class="btn btn-primary" onclick="document.getElementById('help').close()">閉じる</button></dialog>
 
 <section class="card">
+<p style="margin:0 0 10px"><strong>まず事例を1つ選んでください</strong></p>
 <label>実習事例プリセット（架空・ロールプレイ用）
 <select id="preset"><option value="">-- 手入力 / 自由作成 --</option>
 <option value="hypoxia">事例A：呼吸苦・SpO2低下（誤嚥性肺炎・COPD既往）</option>
 <option value="hypotension">事例B：起立性めまい・血圧低下・冷汗</option>
-<option value="hyperglycemia">事例C：傾眠・口渇・呼吸促迫（高血糖疑い）</option></select></label>
+<option value="hyperglycemia">事例C：傾眠・口渇・呼吸促迫（高血糖疑い）</option>
+<option value="fall">事例D：トイレ前で尻もち・抗凝固薬内服中</option>
+<option value="appetite">事例E：昼食2割・口数が少ない（急変ではない変化）</option></select></label>
 <div class="actions"><button class="btn btn-soft" id="copyBtn">報告文をコピー</button><button class="btn btn-ghost" id="clearBtn">入力クリア</button></div>
 <p class="note" id="copyNote"></p>
 </section>
@@ -53,6 +56,7 @@ textarea{min-height:80px;resize:vertical}.vitals{display:grid;grid-template-colu
 <label>対象（架空・イニシャルと年代のみ）<input id="patientId" placeholder="例：A氏・80歳代"></label>
 <label>発症・変化に気づいた時刻<input id="onset" placeholder="例：12:30頃、昼食後"></label>
 <label>S：状況（今何が起きているか）<textarea id="sText" placeholder="例：先ほどから呼吸苦を訴え、SpO2が94%→87%に低下しています。"></textarea></label>
+<h3 class="subhead">バイタル・意識</h3>
 <div class="vitals">
 <label>体温 (℃)<input id="bt" type="number" step="0.1" min="30" max="43" placeholder="36.8"></label>
 <label>脈拍 (/分)<input id="hr" type="number" min="20" max="250" placeholder="112"></label>
@@ -64,18 +68,20 @@ textarea{min-height:80px;resize:vertical}.vitals{display:grid;grid-template-colu
 <label>意識レベル（JCS／GCS・反応の様子）<input id="conscious" placeholder="例：JCS 10、呼びかけで開眼"></label>
 <label>普段のバイタルとの差（ベースライン）<input id="baseline" placeholder="例：普段SpO2 94%（酸素2L）、本日87%"></label>
 <label>すでに行った対応と反応<textarea id="doneText" placeholder="例：座位にし、指導者へ声をかけた。呼吸苦は続いている。"></textarea></label>
-<label>B：背景（主病名・既往・経過・処置）<textarea id="bText" placeholder="例：誤嚥性肺炎で入院中。酸素2L/分カニューラ使用中。"></textarea></label>
-<label>A：評価（自分が疑うこと・緊急度）<textarea id="aText" placeholder="例：呼吸状態悪化の可能性。緊急度が高いと評価します。"></textarea></label>
-<label>R：指導者へ確認・依頼すること<textarea id="rText" placeholder="例：至急、指導者・担当看護師に来ていただき、次に学生が行ってよい対応と、医師への連携の要否を確認したいです。"></textarea></label>
+<label>B：背景（主病名・既往・経過・処置）― これまでに何があった?<textarea id="bText" placeholder="例：誤嚥性肺炎で入院中。酸素2L/分カニューラ使用中。"></textarea></label>
+<label>A：評価（自分が疑うこと・緊急度）― 自分はどう考える?<textarea id="aText" placeholder="例：呼吸状態悪化の可能性。緊急度が高いと評価します。"></textarea></label>
+<label>R：指導者へ確認・依頼すること ― 指導者に何を確認・依頼したい?<textarea id="rText" placeholder="例：至急、指導者・担当看護師に来ていただき、次に学生が行ってよい対応と、医師への連携の要否を確認したいです。"></textarea></label>
 <p class="note">学生が実施してよい範囲（観察・体位・声かけ・報告など）と、指示を仰ぐ範囲（酸素量変更・吸引・検査・輸液など）を分けて書きましょう。</p>
 </section>
 
-<section class="card"><h2>2. 連絡前の確認漏れチェック</h2><div id="checks"></div>
+<section class="card"><h2>2. 連絡前の確認漏れチェック</h2><div id="checks"></div><p class="check-done" id="checkDone">✅ 確認漏れチェックがすべて終わりました。読み上げて練習しましょう</p>
 <p class="note">※ 実習施設ごとの連絡ルール（まず指導者へ報告→医師へ連携など）を必ず優先してください。</p></section>
 </div>
 
 <section class="card"><h2>3. 危険サイン（学習用の目安）＆報告スクリプト</h2>
 <div id="alerts"></div><div class="script" id="script"></div>
+<div class="actions"><button class="btn btn-soft" id="copyBtn2">報告文をコピー</button></div>
+<p class="note" id="copyNote2"></p>
 <p class="note">危険サイン判定は学習用の目安であり、診断ではありません。普段の値との差、症状、意識の変化も合わせて指導者へ報告してください。</p></section>
 
 <script>
@@ -91,7 +97,9 @@ const CHECKS=[
 const PRESETS={
 hypoxia:{toWho:"実習指導者・担当看護師",patientId:"A氏・80歳代",onset:"12:30頃、昼食後",sText:"先ほどから呼吸苦を訴え、座位でも肩呼吸が目立ちます。SpO2が94%から87%へ低下しました。",bt:37.9,hr:116,bp:"156/90",rr:30,spo2:87,glucose:"",conscious:"清明、苦しそうに返答",baseline:"普段SpO2 94%（酸素2L/分）、本日87%",doneText:"座位にし、指導者へ声をかけた。呼吸苦は続いている。",bText:"誤嚥性肺炎・COPD既往。酸素2L/分カニューラ使用中。昼食後にむせ込みあり。",aText:"誤嚥に伴う呼吸状態悪化の可能性が高く、緊急度が高いと評価します。",rText:"至急来ていただき、学生が行ってよい対応と、吸引や酸素の扱いについて指示を仰ぎたいです。医師への連携の要否も確認したいです。"},
 hypotension:{toWho:"実習指導者・担当看護師",patientId:"B氏・70歳代",onset:"10:15頃、トイレへ立とうとした際",sText:"めまいと冷汗が出現し、ベッド上で臥床しています。",bt:36.2,hr:108,bp:"82/50",rr:20,spo2:96,glucose:"",conscious:"清明、めまいを訴える",baseline:"普段血圧120台、本日82/50",doneText:"臥床し、指導者へ声をかけた。冷汗が続いている。",bText:"高血圧・糖尿病で入院中。降圧薬内服あり。朝から食事摂取量が少ない。",aText:"起立性低血圧または脱水による灌流低下が疑われ、転倒リスクが高いと評価します。",rText:"来ていただき、体位の扱いやバイタル再測の間隔、医師への連携の要否について指示を仰ぎたいです。"},
-hyperglycemia:{toWho:"実習指導者・担当看護師",patientId:"C氏・60歳代",onset:"14:00頃、訪室時",sText:"呼びかけへの反応が鈍くなり、口渇と深くて速い呼吸が見られます。",bt:37.1,hr:122,bp:"98/60",rr:32,spo2:97,glucose:"",conscious:"JCS 10程度、呼びかけで開眼",baseline:"普段は清明で会話可能",doneText:"指導者へ声をかけ、そばで観察を続けている。",bText:"2型糖尿病でインスリン治療中。昨日から嘔気があり食事がとれていない。",aText:"高血糖緊急症または低血糖の鑑別が必要な意識変容と評価します。血糖値の確認が必要です。",rText:"至急来ていただき、血糖測定を行ってよいか、医師への連携の要否について指示を仰ぎたいです。"}};
+hyperglycemia:{toWho:"実習指導者・担当看護師",patientId:"C氏・60歳代",onset:"14:00頃、訪室時",sText:"呼びかけへの反応が鈍くなり、口渇と深くて速い呼吸が見られます。",bt:37.1,hr:122,bp:"98/60",rr:32,spo2:97,glucose:"",conscious:"JCS 10程度、呼びかけで開眼",baseline:"普段は清明で会話可能",doneText:"指導者へ声をかけ、そばで観察を続けている。",bText:"2型糖尿病でインスリン治療中。昨日から嘔気があり食事がとれていない。",aText:"高血糖緊急症または低血糖の鑑別が必要な意識変容と評価します。血糖値の確認が必要です。",rText:"至急来ていただき、血糖測定を行ってよいか、医師への連携の要否について指示を仰ぎたいです。"},
+fall:{toWho:"実習指導者・担当看護師",fromWho:"看護学生（実習中）",patientId:"D氏・80歳代",onset:"10:40頃、トイレ前で発見",sText:"トイレの前で尻もちをついて座り込んでいるところを発見しました。頭を打ったかどうか、本人はあいまいで答えられません。",bt:36.5,hr:88,bp:"138/76",rr:16,spo2:97,glucose:124,conscious:"清明、質問への返答は可能だが転倒時の記憶はあいまい",baseline:"普段は歩行器でトイレまで移動し、バイタルは安定している",doneText:"無理に立たせず、その場でそばについて指導者へ声をかけた。頭痛・吐き気・手足の痛みを尋ね、観察を続けている。",bText:"心房細動で抗凝固薬を内服中。転倒リスクがあり、歩行器使用中。",aText:"頭を打った可能性が否定できず、抗凝固薬内服中のため遅れて出血する危険も考えられます。骨折や頭部外傷の評価が必要で、緊急度は高いと評価します。",rText:"至急来ていただき、動かしてよいか、頭部や手足の観察の仕方について指示を仰ぎたいです。医師への連携や検査の要否も確認したいです。"},
+appetite:{toWho:"実習指導者・担当看護師",fromWho:"看護学生（実習中）",patientId:"E氏・80歳代",onset:"13:00頃、昼食後",sText:"急変ではありませんが、昼食が2割ほどしか進まず、いつもより口数が少なく、反応もゆっくりです。",bt:36.8,hr:92,bp:"108/64",rr:18,spo2:96,glucose:88,conscious:"清明だが反応がゆっくりで、会話が続かない",baseline:"普段は昼食を8割ほど食べ、会話も多い。体温36度台前半、脈拍70台",doneText:"声をかけて体調を尋ね、ベッド上で安静にしてもらい、指導者へ報告した。そばで観察を続けている。",bText:"高血圧・慢性心不全で入院中。ここ数日、食事摂取量が少しずつ減っている。",aText:"急変ではないものの、感染や脱水、心不全の悪化など、体調変化のサインの可能性があります。普段との差として報告し、経過観察が必要と評価します。",rText:"来ていただき、評価をお願いしたいです。バイタル再測の間隔や、水分・食事の介助を学生が行ってよい範囲、医師への連携の要否について指示を仰ぎたいです。"}};
 const ids=["toWho","fromWho","patientId","onset","sText","bt","hr","bp","rr","spo2","glucose","conscious","baseline","doneText","bText","aText","rText"];
 const el=Object.fromEntries(ids.map(id=>[id,document.getElementById(id)]));
 const checksEl=document.getElementById("checks"),alertsEl=document.getElementById("alerts"),scriptEl=document.getElementById("script"),badgeEl=document.getElementById("badge");
@@ -101,7 +109,8 @@ function num(id){const v=el[id].value.trim();return v===""?null:Number(v)}
 function update(){
 const checked=[...checksEl.querySelectorAll("input:checked")].length;
 const sbarFilled=["sText","bText","aText","rText"].filter(id=>el[id].value.trim()).length;
-badgeEl.textContent=`確認 ${checked}/${CHECKS.length} ・ SBAR入力 ${sbarFilled}/4`;
+badgeEl.textContent=`確認漏れチェック ${checked}/${CHECKS.length} ・ SBAR入力 ${sbarFilled}/4`;
+document.getElementById("checkDone").style.display=checked===CHECKS.length?"block":"none";
 const alerts=[],danger=[],invalid=[];
 const spo2=num("spo2"),rr=num("rr"),hr=num("hr"),bt=num("bt"),glu=num("glucose");
 const bpParts=(el.bp.value||"").split("/").map(x=>Number(x.trim()));
@@ -152,10 +161,13 @@ if(!confirm("入力内容とチェックをすべて消しますか？"))return;
 ids.forEach(id=>el[id].value="");document.getElementById("preset").value="";prevPreset="";
 checksEl.querySelectorAll("input").forEach(i=>i.checked=false);update();
 };
-document.getElementById("copyBtn").onclick=async()=>{
-try{await navigator.clipboard.writeText(scriptEl.textContent);document.getElementById("copyNote").textContent="コピーしました。個人が特定できる情報が含まれていないか、貼り付け前に確認してください。";}
-catch{document.getElementById("copyNote").textContent="コピーできませんでした。テキストを手動で選択してください。"}
-};
+async function copyScript(){
+const msg=ok=>ok?"コピーしました。個人が特定できる情報が含まれていないか、貼り付け前に確認してください。":"コピーできませんでした。テキストを手動で選択してください。";
+let ok=true;try{await navigator.clipboard.writeText(scriptEl.textContent);}catch{ok=false}
+document.getElementById("copyNote").textContent=msg(ok);document.getElementById("copyNote2").textContent=msg(ok);
+}
+document.getElementById("copyBtn").onclick=copyScript;
+document.getElementById("copyBtn2").onclick=copyScript;
 ids.forEach(id=>el[id].addEventListener("input",update));
 function openHelp(){document.getElementById("help").showModal()}
 if(!localStorage.getItem("sbar_help_seen")){openHelp();localStorage.setItem("sbar_help_seen","1")}
