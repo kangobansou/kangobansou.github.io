@@ -1194,6 +1194,9 @@
           const jsonStr = JSON.stringify(data);
           localStorage.setItem(DRAFT_KEY, jsonStr);
           localStorage.setItem(SHARED_KEY, jsonStr);
+          var _p={schema_version:'1.0',patient_id:'pt_'+Date.now(),anonymized_confirmed:true,updated_at:new Date().toISOString(),basic:{alias:data.patientLabel||'A氏',gender:data.gender||'',age_group:data.ageGroup||'',primary_diagnosis:data.mainDiagnosis||'',past_history:data.pastHistory||''},vitals:{temperature:data.vitalTemp||'',pulse:data.vitalPulse||'',respiration:data.vitalResp||'',blood_pressure:(data.vitalBpSys||'')+'/'+(data.vitalBpDia||''),spo2:data.vitalSpo2||''},subjective:data.subjectiveInfo||'',objective:data.objectiveInfo||'',treatment_labs:data.treatmentLabs||'',psychosocial:data.socialBackground||''};
+          var _ps=[];try{_ps=JSON.parse(localStorage.getItem('kansapo_patients')||'[]')}catch(e){}
+          _ps.push(_p);localStorage.setItem('kansapo_patients',JSON.stringify(_ps));localStorage.setItem('kansapo_active_patient_id',_p.patient_id);
           updateLastSavedLabel(data.updatedAt);
           showToast('一時保存しました（看サポ連携キーにも保存済み）', 'success');
         } catch (err) {
